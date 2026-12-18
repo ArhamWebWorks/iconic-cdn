@@ -1,0 +1,154 @@
+/* {
+  "name": "iconic-popup.css",
+  "author": "Arham Web Works"
+  "description": "Copying in any form is strictly prohibited. Any instance of copying will be subject to legal action and accountability under the law."
+} */
+
+html.iconic-popup-lock {
+  overflow: hidden;
+  padding-right: var(--iconic-popup-scrollbar, 0px);
+}
+
+/* Overlay: layered on top of <iconic-modal> (its own CSS only shows and fills the screen) */
+iconic-popup.iconic-section .iconic-popup-modal {
+  z-index: 100000;
+  padding: 10px;
+}
+
+iconic-popup.iconic-section .iconic-popup-modal:not(.show-modal) {
+  display: none;
+}
+
+iconic-popup.iconic-section .iconic-popup-modal.show-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: iconic-popup-fade 0.25s ease-out;
+}
+
+iconic-popup.iconic-section .iconic-popup-pos-bottom-left.show-modal,
+iconic-popup.iconic-section .iconic-popup-pos-bottom-right.show-modal {
+  align-items: flex-end;
+}
+
+iconic-popup.iconic-section .iconic-popup-pos-top-left.show-modal,
+iconic-popup.iconic-section .iconic-popup-pos-top-right.show-modal {
+  align-items: flex-start;
+}
+
+/* Dialog */
+.iconic-popup-dialog {
+  width: min(var(--popup-width, 860px), 100%);
+  max-height: 100%;
+  border-radius: var(--popup-radius, 0);
+  box-shadow: var(--popup-shadow, none);
+}
+
+/* The dialog gets programmatic focus when it opens: no ring on the box itself */
+.iconic-popup-dialog:focus,
+.iconic-popup-dialog:focus-visible {
+  outline: none;
+  box-shadow: var(--popup-shadow, none);
+}
+
+/* Close button */
+.iconic-popup-close {
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--popup-close-bg, transparent);
+  color: var(--popup-close-color, currentColor);
+  cursor: pointer;
+}
+
+/* 44px touch target without enlarging the visible button */
+.iconic-popup-close::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  bottom: -6px;
+  left: -6px;
+}
+
+.iconic-popup-close svg {
+  width: var(--popup-close-size, 24px);
+  height: var(--popup-close-size, 24px);
+}
+
+/* Focus ring that stays visible on light and dark backgrounds */
+.iconic-popup-close:focus-visible,
+.iconic-popup-dialog a:focus-visible,
+.iconic-popup-dialog button:focus-visible,
+iconic-popup [data-popup-trigger]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.65);
+}
+
+/* Entrance animations */
+.iconic-popup-anim-slide.show-modal .iconic-popup-dialog {
+  animation: iconic-popup-slide 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.iconic-popup-anim-zoom.show-modal .iconic-popup-dialog {
+  animation: iconic-popup-zoom 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+iconic-popup.iconic-section .iconic-popup-anim-none.show-modal {
+  animation: none;
+}
+
+@keyframes iconic-popup-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes iconic-popup-slide {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconic-popup-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  iconic-popup.iconic-section .iconic-popup-pos-bottom-left.show-modal,
+  iconic-popup.iconic-section .iconic-popup-pos-top-left.show-modal {
+    justify-content: flex-start;
+  }
+
+  iconic-popup.iconic-section .iconic-popup-pos-bottom-right.show-modal,
+  iconic-popup.iconic-section .iconic-popup-pos-top-right.show-modal {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  iconic-popup.iconic-section .iconic-popup-modal.show-modal,
+  .iconic-popup-anim-slide.show-modal .iconic-popup-dialog,
+  .iconic-popup-anim-zoom.show-modal .iconic-popup-dialog {
+    animation: none;
+  }
+}
